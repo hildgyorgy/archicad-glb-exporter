@@ -50,6 +50,18 @@ jobs:
           fi
           echo "value=$version" >> "$GITHUB_OUTPUT"
 
+      - name: Validate complete release description
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fxq "# Drop & View GLB Exporter v${{ steps.version.outputs.value }}" RELEASE_NOTES.md
+          for section in "What's new" "What it exports" "How to export" "Compatibility" "Known limits"; do
+            if ! grep -Fxq "## $section" RELEASE_NOTES.md; then
+              echo "Release description is missing: $section" >&2
+              exit 1
+            fi
+          done
+
   windows:
     name: Windows packages
     needs: validate

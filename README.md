@@ -4,7 +4,7 @@ A native Archicad add-on that exports the complete current content of the active
 
 ## Current release
 
-Version 1.2.0 supports:
+Version 1.2.1 supports:
 
 - Archicad 28, 29 and 30
 - Apple Silicon Macs (`arm64`) with macOS 26 or later
@@ -96,6 +96,7 @@ is multiplied in; alpha remains a linear coverage value.
 1. Open and activate an Archicad 3D window.
 2. Prepare the geometry and appearance you want to share, including 3D cuts and Graphical Overrides where required.
 3. Choose **Drop & View GLB Exporter > Export active 3D window to GLB…**.
+   The bottom of the settings window shows the installed add-on version and a **Check updates** button linking to GitHub Releases.
 4. Choose one grouping mode: **Surface / Texture**, **Layer** or **Element type**. The exported GLB contains one
    independently identifiable node and mesh for each group; materials and textures remain attached to their geometry.
 5. Optionally enter the design credits to embed in the GLB. The last entered value is remembered for the next export.

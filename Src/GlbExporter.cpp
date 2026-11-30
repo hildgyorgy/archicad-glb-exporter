@@ -9,6 +9,7 @@
 #pragma clang diagnostic pop
 #endif
 #include "DGFileDialog.hpp"
+#include "DefaultProgramRunner.hpp"
 #include "File.hpp"
 #include "FileTypeManager.hpp"
 #include "GlbExporter.hpp"
@@ -108,6 +109,8 @@ public:
 	      glassDescription (GetReference (), DG::Rect (16, 222, 744, 260)),
 	      glassList (GetReference (), DG::Rect (16, 264, 744, 388), DG::ListBox::VScroll, DG::ListBox::PartialItems,
 	                 DG::ListBox::NoHeader, 0, DG::ListBox::Frame),
+	      versionText (GetReference (), DG::Rect (16, 400, 144, 424)),
+	      checkUpdatesButton (GetReference (), DG::Rect (148, 400, 280, 424)),
 	      cancelButton (GetReference (), DG::Rect (592, 400, 664, 424)),
 	      okButton (GetReference (), DG::Rect (672, 400, 744, 424)), clearGlassCandidates (std::move (candidates))
 	{
@@ -142,12 +145,15 @@ public:
 			    1, 1, "No non-cutout surfaces with at least 50% transparency were found in the active 3D view.");
 			glassList.DisableItem (1);
 		}
+		versionText.SetText ("Version " DROPVIEW_VERSION);
+		checkUpdatesButton.SetText ("Check updates");
 		cancelButton.SetText ("Cancel");
 		cancelButton.SetAsCancel ();
 		okButton.SetText ("Export");
 		okButton.SetAsDefault ();
 		cancelButton.Attach (*this);
 		okButton.Attach (*this);
+		checkUpdatesButton.Attach (*this);
 		glassList.Attach (*this);
 		ShowItems ();
 	}
@@ -167,6 +173,7 @@ public:
 	{
 		cancelButton.Detach (*this);
 		okButton.Detach (*this);
+		checkUpdatesButton.Detach (*this);
 		glassList.Detach (*this);
 	}
 
@@ -194,6 +201,11 @@ public:
 private:
 	void ButtonClicked (const DG::ButtonClickEvent& event) override
 	{
+		if (event.GetSource () == &checkUpdatesButton) {
+			OSUtils::OpenWithDefaultBrowser (
+			    GS::UniString ("https://github.com/hildgyorgy/archicad-glb-exporter/releases"));
+			return;
+		}
 		PostCloseRequest (event.GetSource () == &okButton ? Accept : Cancel);
 	}
 
@@ -226,6 +238,8 @@ private:
 	DG::LeftText glassHeading;
 	DG::LeftText glassDescription;
 	DG::SingleSelListBox glassList;
+	DG::LeftText versionText;
+	DG::Button checkUpdatesButton;
 	DG::Button cancelButton;
 	DG::Button okButton;
 	std::vector<ClearGlassCandidate> clearGlassCandidates;

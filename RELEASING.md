@@ -39,4 +39,6 @@ Paste the copied value directly into the `MACOS_CERTIFICATE_BASE64` GitHub Actio
 
 The workflow refuses invalid version strings and refuses to overwrite an existing release. A failure in any build, signing, notarization or packaging step prevents publication.
 
+Every release description is taken from `RELEASE_NOTES.md`. Keep it self-contained: start with **What's new**, then describe **What it exports**, **How to export**, **Compatibility** and **Known limits**. Update the complete feature overview when functionality changes; do not rely on a link to the README or a previous release for the basic instructions. The release workflow checks that these sections are present.
+
 The Windows APX files are currently not Authenticode-signed. They are compiled independently with the Archicad 28, 29, and 30 Windows DevKits and packaged into one ZIP.
